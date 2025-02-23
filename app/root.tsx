@@ -6,8 +6,11 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 import type { LinksFunction } from "@remix-run/node";
+import { NextStep, NextStepProvider } from 'nextstepjs';
 
 import "./tailwind.css";
+import { useRemixAdapter } from 'nextstepjs/adapters/remix';
+import steps from 'steps';
 
 export const links: LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -32,9 +35,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
-        <ScrollRestoration />
-        <Scripts />
+          <NextStepProvider>
+            <NextStep steps={steps} navigationAdapter={useRemixAdapter} onStart={() => {
+              console.log('start')
+            }}>
+              {children}
+            </NextStep>
+            <ScrollRestoration />
+            <Scripts />
+          </NextStepProvider>
       </body>
     </html>
   );
