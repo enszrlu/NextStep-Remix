@@ -6,7 +6,7 @@ import {
   ScrollRestoration,
 } from "@remix-run/react";
 import type { LinksFunction } from "@remix-run/node";
-import { NextStep, NextStepProvider } from 'nextstepjs';
+import { NextStepProvider, NextStepReact } from 'nextstepjs';
 
 import "./tailwind.css";
 import { useRemixAdapter } from 'nextstepjs/adapters/remix';
@@ -36,11 +36,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
           <NextStepProvider>
-            <NextStep steps={steps} navigationAdapter={useRemixAdapter} onStart={() => {
-              console.log('start')
-            }}>
+            <NextStepReact steps={steps} navigationAdapter={useRemixAdapter}>
               {children}
-            </NextStep>
+            </NextStepReact>
             <ScrollRestoration />
             <Scripts />
           </NextStepProvider>
